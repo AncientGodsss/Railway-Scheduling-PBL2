@@ -79,7 +79,7 @@ public:
         }
 
         cout << "========================================\n";
-        cout << "⭐ HÀNG ĐỢI ƯU TIÊN (Priority Queue - MaxHeap) [" << priorityQueue.getSize() << " tàu]:\n";
+        cout << "HÀNG ĐỢI ƯU TIÊN [" << priorityQueue.getSize() << " tàu]:\n";
         if (priorityQueue.isEmpty())
         {
             cout << "  (Trống)\n";
@@ -98,7 +98,7 @@ public:
         }
 
         cout << "\n----------------------------------------\n";
-        cout << "📋 HÀNG CHỜ THÔNG THƯỜNG (Queue - FIFO) [" << waitingQueue.getSize() << " tàu]:\n";
+        cout << "HÀNG CHỜ THÔNG THƯỜNG [" << waitingQueue.getSize() << " tàu]:\n";
         if (waitingQueue.isEmpty())
         {
             cout << "  (Trống)\n";

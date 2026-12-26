@@ -1161,9 +1161,8 @@ void MainWindow::onNextTrain()
     }
 
     QMessageBox::information(this, "Cấp phép xuất bến",
-                             QString("🚀 ĐÃ CẤP PHÉP XUẤT BẾN!\n\n"
-                                     "Tàu [%1] đã được rút khỏi hàng chờ và cấp lệnh xuất phát.\n"
-                                     "(Đã lưu vết vào Lịch sử điều phối).").arg(QString::fromStdString(next)));
+                             QString("ĐÃ CẤP PHÉP XUẤT BẾN!\n\n"
+                                     "Tàu [%1] đã được rút khỏi hàng chờ và cấp lệnh xuất phát.").arg(QString::fromStdString(next)));
     onShowQueue();
 }
 
