@@ -1020,6 +1020,13 @@ void MainWindow::onDispatch()
                            u"👉 Vui lòng mở tab 'Hàng chờ' để xem chi tiết và cấp phép xuất bến khi đường ray trống.")
                 .arg(detail, highId, highTrain, lowId, lowTrain));
     }
+    else if (status == "ALREADY_QUEUED")
+    {
+        ui->conflictOutput->setText(
+            QStringLiteral(u"Lịch %1 (Tàu %2) đã được điều phối và đưa vào hàng đợi ưu tiên trước đó.\n"
+                           u"Không thêm lại vào hàng chờ.")
+                .arg(lowId, lowTrain));
+    }
     else
     {
         ui->conflictOutput->setText(QStringLiteral(u"❌ Không thể thực hiện điều phối."));

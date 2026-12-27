@@ -40,6 +40,26 @@ public:
         history.push(Operation("QUEUE", trainId, "Them vao hang cho"));
     }
 
+    bool containsPriority(const string& trainId) const
+    {
+        int pSize = priorityQueue.getSize();
+        if (pSize == 0)
+            return false;
+        PriorityItem* items = new PriorityItem[pSize];
+        int count = priorityQueue.getItemsSorted(items, pSize);
+        bool found = false;
+        for (int i = 0; i < count; ++i)
+        {
+            if (items[i].trainId == trainId)
+            {
+                found = true;
+                break;
+            }
+        }
+        delete[] items;
+        return found;
+    }
+
     void addPriority(const string& trainId, int priority)
     {
         priorityQueue.push(PriorityItem(trainId, priority));
@@ -79,13 +99,9 @@ public:
         }
 
         cout << "========================================\n";
-        cout << "HÀNG ĐỢI ƯU TIÊN [" << priorityQueue.getSize() << " tàu]:\n";
-        if (priorityQueue.isEmpty())
+        if (!priorityQueue.isEmpty())
         {
-            cout << "  (Trống)\n";
-        }
-        else
-        {
+            cout << "HÀNG ĐỢI ƯU TIÊN [" << priorityQueue.getSize() << " tàu]:\n";
             int pSize = priorityQueue.getSize();
             PriorityItem* items = new PriorityItem[pSize];
             int count = priorityQueue.getItemsSorted(items, pSize);
@@ -97,14 +113,12 @@ public:
             delete[] items;
         }
 
-        cout << "\n----------------------------------------\n";
-        cout << "HÀNG CHỜ THÔNG THƯỜNG [" << waitingQueue.getSize() << " tàu]:\n";
-        if (waitingQueue.isEmpty())
+        if (!priorityQueue.isEmpty() && !waitingQueue.isEmpty())
+            cout << "\n----------------------------------------\n";
+
+        if (!waitingQueue.isEmpty())
         {
-            cout << "  (Trống)\n";
-        }
-        else
-        {
+            cout << "HÀNG CHỜ THÔNG THƯỜNG [" << waitingQueue.getSize() << " tàu]:\n";
             int index = 1;
             for (const QueueNode<string>* cur = waitingQueue.getFrontNode(); cur; cur = cur->next)
             {

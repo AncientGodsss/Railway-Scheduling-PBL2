@@ -703,12 +703,15 @@ string RailwaySystem::dispatch(const string& a, const string& b)
     {
         higher->shiftSchedule(-earlyShift);
         string label = higher->getTrainId() + " (Lịch " + higher->getScheduleId() + ": " + higher->getDepartureStationId() + "->" + higher->getDestinationStationId() + ")";
-        dispatcher.addPriority(label, higher->getPriority());
+        if (!dispatcher.containsPriority(label))
+            dispatcher.addPriority(label, higher->getPriority());
         string newTime = TimeUtils::minutesToTime(higher->getDepartureTime()) + "-" + TimeUtils::minutesToTime(higher->getArrivalTime());
         return "OK_EARLY|" + conflictDetail + "|" + higher->getScheduleId() + "|" + higher->getTrainId() + "|" + lower->getScheduleId() + "|" + lower->getTrainId() + "|" + to_string(earlyShift) + "|" + newTime;
     }
 
     string label = lower->getTrainId() + " (Lịch " + lower->getScheduleId() + ": " + lower->getDepartureStationId() + "->" + lower->getDestinationStationId() + ")";
+    if (dispatcher.containsPriority(label))
+        return "ALREADY_QUEUED|" + conflictDetail + "|" + higher->getScheduleId() + "|" + higher->getTrainId() + "|" + lower->getScheduleId() + "|" + lower->getTrainId();
     dispatcher.addPriority(label, lower->getPriority());
     return "QUEUE|" + conflictDetail + "|" + higher->getScheduleId() + "|" + higher->getTrainId() + "|" + lower->getScheduleId() + "|" + lower->getTrainId();
 }
